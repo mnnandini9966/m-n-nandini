@@ -1,0 +1,181 @@
+
+<!-- saved from url=(0053)http://127.0.0.1:5500/project/src/components/new.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"></head><body>DOCTYPE html&gt;
+
+
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enchanted Wings: Marvels of Butterfly Species</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to right, #e0f7fa, #f1f8e9);
+      margin: 0;
+      padding: 20px;
+      color: #2e3c3f;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #4a148c;
+      font-size: 2.5em;
+      margin-bottom: 10px;
+    }
+
+    .container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      width: 280px;
+      padding: 20px;
+      transition: transform 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: scale(1.03);
+    }
+
+    .card h2 {
+      color: #00796b;
+    }
+
+    .card p {
+      margin: 8px 0;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-style: italic;
+      color: #777;
+    }
+  </style>
+
+
+  <header>
+    <h1>🦋 Enchanted Wings</h1>
+    <p>Marvels of Butterfly Species</p>
+  </header>
+
+  <div class="container" id="butterfly-container">
+    <!-- Cards will be inserted by JavaScript -->
+  <div class="card">
+        <h2>Monarch Butterfly</h2>
+        <p><strong>Habitat:</strong> Meadows, fields, and gardens in North America</p>
+        <p><strong>Colors:</strong> Orange, Black, White</p>
+        <p><strong>Fun Fact:</strong> Migrates thousands of miles between the U.S. and Mexico each year.</p>
+      </div><div class="card">
+        <h2>Blue Morpho</h2>
+        <p><strong>Habitat:</strong> Rainforests of Central and South America</p>
+        <p><strong>Colors:</strong> Iridescent Blue, Brown</p>
+        <p><strong>Fun Fact:</strong> Its wings reflect light, creating a magical shimmer.</p>
+      </div><div class="card">
+        <h2>Painted Lady</h2>
+        <p><strong>Habitat:</strong> Worldwide in gardens and meadows</p>
+        <p><strong>Colors:</strong> Orange, Black, White</p>
+        <p><strong>Fun Fact:</strong> One of the most widespread butterflies on Earth.</p>
+      </div><div class="card">
+        <h2>Glasswing Butterfly</h2>
+        <p><strong>Habitat:</strong> Central and South American forests</p>
+        <p><strong>Colors:</strong> Transparent, Brown, Orange</p>
+        <p><strong>Fun Fact:</strong> Its transparent wings make it nearly invisible in flight.</p>
+      </div></div>
+
+  <footer>
+    May your days be as colorful as butterfly wings.
+  </footer>
+
+  <script>
+    const butterflies = [
+      {
+        name: "Monarch Butterfly",
+        habitat: "Meadows, fields, and gardens in North America",
+        colors: ["Orange", "Black", "White"],
+        fact: "Migrates thousands of miles between the U.S. and Mexico each year."
+      },
+      {
+        name: "Blue Morpho",
+        habitat: "Rainforests of Central and South America",
+        colors: ["Iridescent Blue", "Brown"],
+        fact: "Its wings reflect light, creating a magical shimmer."
+      },
+      {
+        name: "Painted Lady",
+        habitat: "Worldwide in gardens and meadows",
+        colors: ["Orange", "Black", "White"],
+        fact: "One of the most widespread butterflies on Earth."
+      },
+      {
+        name: "Glasswing Butterfly",
+        habitat: "Central and South American forests",
+        colors: ["Transparent", "Brown", "Orange"],
+        fact: "Its transparent wings make it nearly invisible in flight."
+      }
+    ];
+
+    const container = document.getElementById('butterfly-container');
+
+    butterflies.forEach(b => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <h2>${b.name}</h2>
+        <p><strong>Habitat:</strong> ${b.habitat}</p>
+        <p><strong>Colors:</strong> ${b.colors.join(', ')}</p>
+        <p><strong>Fun Fact:</strong> ${b.fact}</p>
+      `;
+      container.appendChild(card);
+    });
+  </script>
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</body></html>
